@@ -1,0 +1,35 @@
+name: Test formulae
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Set up Homebrew with this tap
+        id: brew
+        uses: Homebrew/actions/setup-homebrew@main
+      - name: Install
+        run: brew install nipunamadhushan/tap/cenv
+      - name: Test
+        run: brew test nipunamadhushan/tap/cenv
+      - name: Audit
+        run: brew audit --strict --online nipunamadhushan/tap/cenv
+      - name: Smoke test
+        run: |
+          export CENV_ROOT="$RUNNER_TEMP/root"
+          cenv init
+          cenv create demo
+          cenv list
+          cenv doctor || true

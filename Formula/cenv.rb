@@ -1,9 +1,9 @@
 class Cenv < Formula
   desc "Conda-style environments for Claude Code"
   homepage "https://github.com/NipunaMadhushan/cenv"
-  url "https://github.com/NipunaMadhushan/cenv/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "9e0fe6fca863129f1de40867f862e53762cccc1b58db0e5090483c41a0598606"
-  license "MIT"
+  url "https://github.com/NipunaMadhushan/cenv/archive/refs/tags/v0.1.1.tar.gz"
+  sha256 "5f35a8a5d79bad3ea8c241f7ce556aa6c5a2c46653b57f5f32810cca7f154cb0"
+  license "Apache-2.0"
 
   def install
     bin.install "bin/cenv"
